@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep cosmic atmospheric theme */
+    --background: 0.14 0.028 258;
+    --foreground: 0.94 0.01 240;
+
+    --card: 0.19 0.032 258;
+    --card-foreground: 0.94 0.01 240;
+
+    --popover: 0.21 0.035 255;
+    --popover-foreground: 0.94 0.01 240;
+
+    --primary: 0.7 0.16 205;
+    --primary-foreground: 0.08 0.02 255;
+
+    --secondary: 0.24 0.04 258;
+    --secondary-foreground: 0.85 0.02 240;
+
+    --muted: 0.21 0.03 258;
+    --muted-foreground: 0.58 0.05 240;
+
+    --accent: 0.8 0.13 58;
+    --accent-foreground: 0.1 0.02 255;
+
+    --destructive: 0.6 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.3 0.05 258;
+    --input: 0.26 0.04 258;
+    --ring: 0.7 0.16 205;
+
+    --chart-1: 0.7 0.16 205;
+    --chart-2: 0.8 0.13 58;
+    --chart-3: 0.63 0.18 148;
+    --chart-4: 0.68 0.17 282;
+    --chart-5: 0.6 0.22 22;
+
+    --sidebar: 0.16 0.03 258;
+    --sidebar-foreground: 0.94 0.01 240;
+    --sidebar-primary: 0.7 0.16 205;
+    --sidebar-primary-foreground: 0.08 0.02 255;
+    --sidebar-accent: 0.24 0.04 258;
+    --sidebar-accent-foreground: 0.85 0.02 240;
+    --sidebar-border: 0.3 0.05 258;
+    --sidebar-ring: 0.7 0.16 205;
+
+    /* Custom semantic tokens */
+    --sky-cyan: 0.78 0.14 200;
+    --sky-amber: 0.82 0.14 65;
+    --sky-teal: 0.67 0.17 178;
+    --sky-violet: 0.72 0.17 282;
+    --glass-bg: oklch(0.21 0.032 258 / 0.62);
+    --glass-border: oklch(0.44 0.08 222 / 0.32);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(
+        ellipse 80% 50% at 20% -10%,
+        oklch(0.7 0.16 205 / 0.07) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 80% 100%,
+        oklch(0.8 0.13 58 / 0.05) 0%,
+        transparent 60%
+      ),
+      linear-gradient(
+        160deg,
+        oklch(0.12 0.03 268) 0%,
+        oklch(0.14 0.028 258) 35%,
+        oklch(0.16 0.035 248) 65%,
+        oklch(0.13 0.03 260) 100%
+      );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .glass-card-hover {
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s
+      ease, box-shadow 0.25s ease;
+  }
+
+  .glass-card-hover:hover {
+    background: oklch(0.25 0.04 258 / 0.68);
+    border-color: oklch(0.54 0.1 222 / 0.48);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px oklch(0.1 0.05 258 / 0.5);
+  }
+
+  .text-sky-cyan {
+    color: oklch(var(--sky-cyan));
+  }
+
+  .text-sky-amber {
+    color: oklch(var(--sky-amber));
+  }
+
+  .text-sky-teal {
+    color: oklch(var(--sky-teal));
+  }
+
+  .text-sky-violet {
+    color: oklch(var(--sky-violet));
+  }
+
+  .font-display {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.78 0.14 200),
+      oklch(0.82 0.14 65)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .star-bg {
+    background-image: radial-gradient(
+        1px 1px at 15% 25%,
+        oklch(0.9 0.02 240 / 0.5) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 75% 8%,
+        oklch(0.9 0.02 240 / 0.45) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        1.5px 1.5px at 45% 55%,
+        oklch(0.9 0.02 240 / 0.35) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 8% 75%,
+        oklch(0.9 0.02 240 / 0.4) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 88% 65%,
+        oklch(0.9 0.02 240 / 0.35) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 55% 88%,
+        oklch(0.9 0.02 240 / 0.3) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        1.5px 1.5px at 92% 35%,
+        oklch(0.9 0.02 240 / 0.4) 0%,
+        transparent 100%
+      );
+  }
+}
